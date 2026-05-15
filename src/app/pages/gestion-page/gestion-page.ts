@@ -1,33 +1,35 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule, NgForm } from '@angular/forms';
+import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MascotaService } from '../../services/mascota';
 
 @Component({
   selector: 'app-gestion-page',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './gestion-page.html',
   styleUrl: './gestion-page.css'
 })
 export class GestionPage implements OnInit {
-  @ViewChild('mascotaForm') mascotaForm!: NgForm;
-
+  mascotaForm: FormGroup;
   listaMascotas: any[] = [];
   idEditando: number | null = null;
 
-  mascota = {
-    nombre: '',
-    especie: '',
-    edad: null as number | null,
-    nombre_dueno: ''
-  };
-
-  constructor(private mascotaService: MascotaService) {}
+  constructor(private mascotaService: MascotaService, private fb: FormBuilder) {
+    this.mascotaForm = this.fb.group({
+      nombre:      ['', [Validators.required, Validators.minLength(2)]],
+      especie:     ['', [Validators.required, Validators.minLength(2)]],
+      edad:        [null, [Validators.required, Validators.min(0)]],
+      nombre_dueno:['', [Validators.required, Validators.minLength(3)]]
+    });
+  }
 
   ngOnInit(): void {
     this.cargarMascotas();
   }
+
+  // Acceso rápido a los controles
+  get f() { return this.mascotaForm.controls; }
 
   cargarMascotas(): void {
     this.mascotaService.getMascotas().subscribe({
@@ -36,19 +38,13 @@ export class GestionPage implements OnInit {
     });
   }
 
-  onSubmit(form: NgForm): void {
-    if (form.invalid) {
-      Object.values(form.controls).forEach(c => c.markAsTouched());
+  onSubmit(): void {
+    if (this.mascotaForm.invalid) {
+      this.mascotaForm.markAllAsTouched();
       return;
     }
 
-    const datos = {
-      nombre: this.mascota.nombre,
-      especie: this.mascota.especie,
-      edad: this.mascota.edad,
-      nombre_dueno: this.mascota.nombre_dueno
-    };
-
+    const datos = this.mascotaForm.value;
     console.log('Enviando:', datos);
 
     if (this.idEditando) {
@@ -66,12 +62,12 @@ export class GestionPage implements OnInit {
 
   prepararEdicion(m: any): void {
     this.idEditando = m.id;
-    this.mascota = {
-      nombre: m.nombre,
-      especie: m.especie,
-      edad: m.edad,
+    this.mascotaForm.setValue({
+      nombre:       m.nombre,
+      especie:      m.especie,
+      edad:         m.edad,
       nombre_dueno: m.nombre_dueno
-    };
+    });
   }
 
   borrar(id: number): void {
@@ -82,7 +78,6 @@ export class GestionPage implements OnInit {
 
   resetForm(): void {
     this.idEditando = null;
-    this.mascota = { nombre: '', especie: '', edad: null, nombre_dueno: '' };
-    if (this.mascotaForm) this.mascotaForm.resetForm();
+    this.mascotaForm.reset();
   }
 }
