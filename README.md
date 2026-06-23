@@ -1,59 +1,64 @@
-# PetLanding
+# 🐾 PetCare+ — Tienda de Mascotas
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.8.
+Proyecto Angular desarrollado durante el semestre académico. Aplicación web para una tienda de mascotas que incluye gestión de productos, servicios, ventas y más.
 
-## Development server
+## 👩‍💻 Estudiante
 
-To start a local development server, run:
+**Camila Quispe Bustinza**
+
+## 🚀 Demo en línea
+
+🔗 **Render:** *(URL disponible tras el despliegue)*  
+📦 **GitHub:** [https://github.com/Camila-estefani/Camila_Quispe_Bustinza21](https://github.com/Camila-estefani/Camila_Quispe_Bustinza21)
+
+## 🔐 Credenciales de acceso (demo)
+
+| Email | Contraseña |
+|---|---|
+| admin@petcare.com | 123456 |
+| camila@petcare.com | mascotas2026 |
+
+## 📋 Funcionalidades
+
+- ✅ **Login** con autenticación por sessionStorage y guard de rutas
+- ✅ **Inicio** — presentación de la tienda
+- ✅ **Servicios** — lista de servicios para mascotas
+- ✅ **Productos** — catálogo de productos
+- ✅ **Ropa** — sección de ropa para mascotas
+- ✅ **Gestión** — administración interna
+- ✅ **Ventas** — listado y registro de ventas
+- ✅ **Contacto** — formulario de contacto
+- ✅ **Reseñas** — sección de opiniones
+- ✅ **Página 404** — ruta no encontrada
+- ✅ **Routing** con Angular Router y guards de autenticación
+- ✅ **Formularios reactivos** con validaciones
+- ✅ **Diseño responsivo**
+
+## 🛠️ Tecnologías
+
+- Angular 21
+- TypeScript
+- Angular Router
+- Reactive Forms
+- HttpClient
+
+## ⚙️ Ejecutar en local
 
 ```bash
+# Instalar dependencias
+npm install
+
+# Iniciar servidor de desarrollo
 ng serve
+
+# Abrir en el navegador
+http://localhost:4300
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## 📦 Build de producción
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Los archivos se generan en `dist/pet-landing/browser/`.
